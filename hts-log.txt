@@ -1,0 +1,24 @@
+HTTrack3.51-0 launched on Fri, 11 Dec 2026 11:02:40 at https://dezpila.app/index.html https://dezpila.app/checkout.html +*.png +*.gif +*.jpg +*.jpeg +*.webp +*.avif +*.svg +*.css +*.js +*.woff2 +*.woff +*.ttf +*.otf +*.mp4 +*.webm -ad.doubleclick.net/* -mime:application/foobar
+(winhttrack -qwC2%Ps2u1%s%uN0%I0p3DaK0H0%kf2%f#f -F "Mozilla/5.0 (compatible; HTTrack/3.x; +https://www.httrack.com/)" -%F "<!-- Mirrored from {url} by HTTrack Website Copier/3.x [XR&CO], {date} -->" -%l "pt_BR, en, *" https://dezpila.app/index.html https://dezpila.app/checkout.html -O1 C:\www\dezpila +*.png +*.gif +*.jpg +*.jpeg +*.webp +*.avif +*.svg +*.css +*.js +*.woff2 +*.woff +*.ttf +*.otf +*.mp4 +*.webm -ad.doubleclick.net/* -mime:application/foobar )
+
+Information, Warnings and Errors reported for this mirror:
+note:	the hts-log.txt file, and hts-cache folder, may contain sensitive information,
+	such as username/password authentication for websites mirrored in this project
+	do not share these files/folders if you want these information to remain private
+
+11:03:05	Error: 	"Method Not Allowed" (405) at link https://dezpila.app/api/renovar.php (from https://dezpila.app/assets/js/main.js?v=26)
+11:03:05	Error: 	"Method Not Allowed" (405) at link https://dezpila.app/api/buscar-acesso.php (from https://dezpila.app/assets/js/main.js?v=26)
+11:03:05	Error: 	"Bad Request" (400) at link https://dezpila.app/api/visitantes.php?id= (from https://dezpila.app/assets/js/main.js?v=26)
+11:03:05	Error: 	"Not Found" (404) at link https://dezpila.app/cdn-cgi/challenge-platform/ (from https://challenges.cloudflare.com/turnstile/v0/b/9bc446e81c12/api.js)
+11:03:05	Error: 	"Method Not Allowed" (405) at link https://dezpila.app/api/gerar-pix.php (from https://dezpila.app/assets/js/checkout.js?v=4)
+11:03:05	Error: 	"Bad Request" (400) at link https://dezpila.app/api/consultar-pix.php?id= (from https://dezpila.app/assets/js/checkout.js?v=4)
+11:03:05	Info: 	Retry after error 429 (Too Many Requests) at link https://dezpila.app/obrigado.html (from https://dezpila.app/assets/js/checkout.js?v=4)
+11:03:05	Error: 	"Not Found" (404) at link https://dezpila.app/blog/api/renovar.php (from https://dezpila.app/assets/js/main.js?v=24)
+11:03:05	Error: 	"Not Found" (404) at link https://dezpila.app/blog/renovar.html (from https://dezpila.app/assets/js/main.js?v=24)
+11:03:05	Error: 	"Not Found" (404) at link https://dezpila.app/blog/api/buscar-acesso.php (from https://dezpila.app/assets/js/main.js?v=24)
+11:03:06	Info: 	Retry after error 429 (Too Many Requests) at link https://dezpila.app/obrigado.html (from https://dezpila.app/assets/js/checkout.js?v=4)
+11:03:06	Error: 	"Too Many Requests" (429) after 2 retries at link https://dezpila.app/obrigado.html (from https://dezpila.app/assets/js/checkout.js?v=4)
+
+HTTrack Website Copier/3.51-0 mirror complete in 26 seconds : 109 links scanned, 96 files written (6398333 bytes overall) [6077331 bytes received at 233743 bytes/sec], 534915 bytes transferred using HTTP compression in 46 files, ratio 26%, 27.5 requests per connection
+(10 errors, 0 warnings, 2 messages)
+(Some links above the start directory were not mirrored. Pass -B (--can-go-up-and-down) to mirror them.)

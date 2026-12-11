@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<!-- Mirrored from https://dezpila.app/grade.html by HTTrack Website Copier/3.x [XR&CO], Fri, 11 Dec 2026 14:02:56 GMT -->
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grade de Canais e Filmes 2026 | Dezpila Oficial</title>
+<meta name="description" content="Confira a grade Dezpila 2026: canais ao vivo, filmes e séries em HD, Full HD e 4K, com mais de 60 mil conteúdos.">
+<meta name="theme-color" content="#131316">
+<link rel="icon" type="image/webp" href="imagens/dezpila.app.10pila.png">
+<link rel="canonical" href="grade.html">
+<meta property="og:title" content="Grade de Canais e Filmes 2026 | Dezpila Oficial">
+<meta property="og:description" content="Confira a grade Dezpila 2026: canais ao vivo, filmes e séries em HD, Full HD e 4K, com mais de 60 mil conteúdos.">
+<meta property="og:image" content="imagens/ongdezpila.app.png">
+<meta property="og:url" content="grade.html">
+<meta property="og:site_name" content="Dezpila Site Oficial">
+<link rel="preload" href="assets/fonts/anton-v27-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/stylebcfe.css?v=22">
+<style>
+  /* ---------- GRADE DE CONTEÚDOS (usa as variáveis globais de style.css) ---------- */
+  .grade-hero{ padding:56px 0 0; border-bottom:1px solid var(--border); }
+  .grade-stats{ display:flex; flex-wrap:wrap; gap:10px; margin-top:22px; }
+  .grade-stat{
+    display:inline-flex; align-items:center; gap:8px; border:1px solid var(--border-2);
+    background:var(--surface-2); border-radius:999px; padding:8px 16px; font-size:0.82rem; color:var(--text-muted);
+  }
+  .grade-stat strong{ color:var(--text); font-family:var(--display); }
+  .grade-stat .dot{ width:6px; height:6px; border-radius:50%; background:var(--red); flex-shrink:0; }
+
+  .cat-nav{
+    display:flex; gap:8px; flex-wrap:wrap; padding:18px 0;
+    border-bottom:1px solid var(--border); position:sticky; top:64px; z-index:40;
+    background:rgba(6,6,6,0.94); backdrop-filter:blur(10px);
+  }
+  .cat-nav-inner{ display:flex; gap:8px; flex-wrap:wrap; }
+  .cat-pill{
+    display:inline-flex; align-items:center; gap:7px;
+    padding:7px 14px; border:1px solid var(--border-2); border-radius:999px;
+    background:var(--surface-2); color:var(--text-muted); font-size:0.78rem; font-weight:600;
+    letter-spacing:0.2px; text-decoration:none; transition:all 0.2s; white-space:nowrap;
+  }
+  .cat-pill:hover{ color:var(--text); border-color:var(--text-muted); }
+  .cat-pill-dot{ width:7px; height:7px; border-radius:50%; flex-shrink:0; }
+
+  .grade-group-head{ padding:52px 0 8px; }
+  .grade-group-head .section-tag{ color:var(--red-text); }
+  .grade-group-head h2{ font-size:clamp(1.6rem,3.4vw,2.3rem); }
+  .grade-group-head p{ color:var(--text-muted); margin-top:10px; max-width:640px; }
+
+  .cat-section{ padding:40px 0 0; }
+  .cat-heading{
+    display:flex; align-items:center; gap:14px; margin-bottom:22px;
+    padding-bottom:14px; border-bottom:1px solid var(--border);
+  }
+  .cat-heading-dot{ width:10px; height:10px; border-radius:50%; flex-shrink:0; box-shadow:0 0 8px currentColor; }
+  .cat-heading h2{ font-family:var(--display); font-size:1.3rem; font-weight:700; color:var(--text); letter-spacing:-0.2px; }
+
+  /* CANAIS AO VIVO — grid */
+  .ch-grid{
+    display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr));
+    gap:1px; background:var(--border); border:1px solid var(--border);
+    border-radius:var(--radius); overflow:hidden;
+  }
+  .ch-card{
+    background:var(--surface); padding:14px 16px; display:flex; align-items:center; gap:12px;
+    transition:background 0.2s; position:relative;
+  }
+  .ch-card::before{
+    content:''; position:absolute; top:0; left:0; right:0; height:1px;
+    background:linear-gradient(90deg, transparent, var(--red), transparent);
+    transform:scaleX(0); transform-origin:left; transition:transform 0.3s ease; opacity:0.7;
+  }
+  .ch-card:hover{ background:var(--surface-2); }
+  .ch-card:hover::before{ transform:scaleX(1); }
+  .ch-num{ font-family:var(--display); font-size:0.7rem; color:var(--border-2); font-weight:800; min-width:26px; }
+  .ch-info{ flex:1; min-width:0; }
+  .ch-name{ font-size:0.87rem; font-weight:600; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .ch-sub{ font-size:0.7rem; color:var(--text-muted); margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .fmt{ display:inline-block; padding:2px 7px; border-radius:4px; font-size:0.6rem; font-weight:700; letter-spacing:1px; flex-shrink:0; }
+  .fmt-4k{ background:rgba(255,200,87,0.12); color:var(--gold); border:1px solid rgba(255,200,87,0.3); }
+  .fmt-fhd{ background:rgba(95,217,138,0.10); color:#5FD98A; border:1px solid rgba(95,217,138,0.25); }
+  .fmt-hd{ background:rgba(120,150,220,0.10); color:#8fa8ea; border:1px solid rgba(120,150,220,0.25); }
+  .fmt-sd{ background:rgba(140,140,140,0.10); color:var(--text-muted); border:1px solid var(--border-2); }
+  .ch-card-more{ background:var(--red-glow); justify-content:center; text-align:center; flex-direction:column; gap:3px; }
+  .ch-card-more::before{ display:none; }
+  .ch-card-more-num{ font-family:var(--display); font-size:1.25rem; font-weight:800; color:var(--red-text); line-height:1; }
+  .ch-card-more-lbl{ font-size:0.68rem; color:var(--text-muted); letter-spacing:0.3px; }
+
+  /* FILMES & SÉRIES — grid */
+  .stream-grid{
+    display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+    gap:1px; background:var(--border); border:1px solid var(--border);
+    border-radius:var(--radius); overflow:hidden;
+  }
+  .stream-card{
+    background:var(--surface); padding:14px 16px; display:flex; flex-direction:column; gap:10px;
+    transition:background 0.2s; position:relative;
+  }
+  .stream-card::before{
+    content:''; position:absolute; top:0; left:0; right:0; height:1px;
+    background:linear-gradient(90deg, transparent, var(--red), transparent);
+    transform:scaleX(0); transform-origin:left; transition:transform 0.3s ease; opacity:0.7;
+  }
+  .stream-card:hover{ background:var(--surface-2); }
+  .stream-card:hover::before{ transform:scaleX(1); }
+  .stream-card-top{ display:flex; align-items:center; gap:10px; width:100%; }
+  .stream-num{ font-family:var(--display); font-size:0.68rem; color:var(--border-2); font-weight:800; min-width:26px; }
+  .stream-name{ font-size:0.87rem; font-weight:600; color:var(--text); flex:1; }
+  .stream-badges{ display:flex; gap:5px; flex-wrap:wrap; }
+  .badge-tag{ display:inline-block; padding:2px 8px; border-radius:4px; font-size:0.58rem; font-weight:700; letter-spacing:0.6px; text-transform:uppercase; }
+  .tag-acao    { background:rgba(229,22,27,0.10);   color:#ff8080; border:1px solid rgba(229,22,27,0.22); }
+  .tag-drama   { background:rgba(90,111,208,0.10);  color:#9aa8ee; border:1px solid rgba(90,111,208,0.22); }
+  .tag-comedia { background:rgba(255,200,87,0.10);  color:var(--gold); border:1px solid rgba(255,200,87,0.25); }
+  .tag-terror  { background:rgba(144,64,204,0.14);  color:#cf9bef; border:1px solid rgba(144,64,204,0.28); }
+  .tag-fic     { background:rgba(59,143,206,0.10);  color:#7ec4ee; border:1px solid rgba(59,143,206,0.24); }
+  .tag-doc     { background:rgba(58,154,48,0.10);   color:#6fda63; border:1px solid rgba(58,154,48,0.24); }
+  .tag-ani     { background:rgba(64,160,224,0.10);  color:#7fcaf5; border:1px solid rgba(64,160,224,0.24); }
+  .tag-thriller{ background:rgba(200,130,30,0.12);  color:#e8b060; border:1px solid rgba(200,130,30,0.26); }
+  .tag-serie   { background:rgba(136,68,204,0.12);  color:#c88bff; border:1px solid rgba(136,68,204,0.26); }
+  .tag-infantil{ background:rgba(34,176,74,0.10);   color:#6fda63; border:1px solid rgba(34,176,74,0.24); }
+  .stream-card-more{ background:var(--red-glow); align-items:center; justify-content:center; text-align:center; gap:4px; min-height:76px; }
+  .stream-card-more::before{ display:none; }
+  .stream-card-more-num{ font-family:var(--display); font-size:1.3rem; font-weight:800; color:var(--red-text); line-height:1; }
+  .stream-card-more-lbl{ font-size:0.68rem; color:var(--text-muted); letter-spacing:0.3px; }
+
+  .grade-cta{ margin:64px 24px 0; }
+
+  @media (max-width:900px){
+    .cat-nav{ top:0; }
+  }
+  @media (max-width:560px){
+    .ch-grid{ grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); }
+    .stream-grid{ grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); }
+  }
+</style>
+</head>
+<body>
+
+<div class="announce-bar">DEZPILA OFICIAL • <strong>Único com suporte real</strong>, área do cliente e liberação imediata</div>
+<header>
+  <div class="nav container">
+    <a href="index.html" class="logo"><span class="logo-dez">DEZ</span><span class="logo-pila">PILA</span></a>
+    <span class="live-chip" title="pessoas navegando agora" style="visibility:hidden"><span class="live-dot"></span><span id="viewersCount"></span>Pessoas na página</span>
+    <nav class="nav-links">
+      <a href="index.html">Início</a>
+      <a href="sobre.html">Sobre</a>
+      <a href="grade.html" class="active">Grade de Conteúdos</a>
+      <a href="index.html#planos">Planos</a>
+      <a href="faq.html">FAQ</a>
+      <a href="guia.html">Guia</a>
+      <a href="blog/index.html">Blog</a>
+      <a href="suporte.html">Suporte</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="nav-renew" data-open-renew><span class="icon">↻</span><span>Renovar</span></button>
+      <a href="index.html#planos" class="nav-cta">Assinar agora</a>
+      <button class="menu-toggle" aria-label="Abrir menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="grade-hero">
+    <div class="container">
+      <a href="index.html" class="back-link">← Voltar</a>
+      <div class="page-meta">Amostra do catálogo · Atualizado em 12/07/2026</div>
+      <h1 style="font-family:var(--display); font-size:clamp(1.9rem, 4vw, 2.8rem); max-width:760px;">Grade de <span style="color:var(--red-text);">Conteúdos</span></h1>
+      <p style="color:var(--text-muted); margin-top:16px; max-width:640px; font-size:1.02rem;">Uma amostra do que você encontra no Dezpila. São <strong style="color:var(--text);">mais de 60 mil conteúdos</strong> entre canais ao vivo, filmes e séries em <strong style="color:var(--text);">HD, Full HD e 4K</strong> — e muito mais do que está listado aqui, com transmissão estável.</p>
+      <div class="grade-stats">
+        <span class="grade-stat"><span class="dot"></span>+60 mil conteúdos</span>
+        <span class="grade-stat"><span class="dot"></span>Canais ao vivo + Filmes e Séries</span>
+        <span class="grade-stat"><span class="dot"></span>Qualidade HD a 4K</span>
+        <span class="grade-stat"><span class="dot"></span>Todos os dispositivos</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="cat-nav">
+    <div class="container cat-nav-inner">
+<a href="#esportes" class="cat-pill"><span class="cat-pill-dot" style="background:#e5161b"></span>Esportes</a>
+  <a href="#noticias" class="cat-pill"><span class="cat-pill-dot" style="background:#2a8fd0"></span>Notícias</a>
+  <a href="#entretenimento" class="cat-pill"><span class="cat-pill-dot" style="background:#9a5fc0"></span>Entretenimento</a>
+  <a href="#filmes-canais" class="cat-pill"><span class="cat-pill-dot" style="background:#FFC857"></span>Filmes &amp; Séries</a>
+  <a href="#infantil-canais" class="cat-pill"><span class="cat-pill-dot" style="background:#22b04a"></span>Infantil</a>
+  <a href="#documentarios-canais" class="cat-pill"><span class="cat-pill-dot" style="background:#3a9a30"></span>Documentários</a>
+  <a href="#musica" class="cat-pill"><span class="cat-pill-dot" style="background:#c050a0"></span>Música</a>
+  <a href="#internacional" class="cat-pill"><span class="cat-pill-dot" style="background:#2a80cc"></span>Internacional</a>
+<a href="#acao" class="cat-pill"><span class="cat-pill-dot" style="background:#e5161b"></span>Ação &amp; Aventura</a>
+  <a href="#drama" class="cat-pill"><span class="cat-pill-dot" style="background:#5a6fd0"></span>Drama</a>
+  <a href="#comedia" class="cat-pill"><span class="cat-pill-dot" style="background:#FFC857"></span>Comédia</a>
+  <a href="#terror" class="cat-pill"><span class="cat-pill-dot" style="background:#9040cc"></span>Terror &amp; Suspense</a>
+  <a href="#ficcao" class="cat-pill"><span class="cat-pill-dot" style="background:#3b8fce"></span>Ficção Científica</a>
+  <a href="#series" class="cat-pill"><span class="cat-pill-dot" style="background:#8844cc"></span>Séries</a>
+  <a href="#animes" class="cat-pill"><span class="cat-pill-dot" style="background:#40a0e0"></span>Animes</a>
+  <a href="#infantil-vod" class="cat-pill"><span class="cat-pill-dot" style="background:#22b04a"></span>Infantil</a>
+  <a href="#documentarios-vod" class="cat-pill"><span class="cat-pill-dot" style="background:#3a9a30"></span>Documentários</a>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <div class="grade-group-head">
+      <span class="section-tag">Ao vivo</span>
+      <h2>Canais ao vivo</h2>
+      <p>Esportes, notícias, entretenimento e muito mais — transmissão estável em HD, Full HD e 4K.</p>
+    </div>
+
+  <div class="cat-section" id="esportes">
+    <div class="cat-heading">
+      <span class="cat-heading-dot" style="background:#e5161b;box-shadow:0 0 8px #e5161b"></span>
+      <h2>Esportes</h2>
+    </div>
+    <div class="ch-grid">
+      <div class="ch-card"><span class="ch-num">001</span><div class="ch-info"><div class="ch-name">SporTV</div><div class="ch-sub">Esportes Globo</div></div><span class="fmt fmt-fhd">FHD</span></div>
+      <div class="ch-card"><span class="ch-num">002</span><div class="ch-info"><div class="ch-name">SporTV 2</div><div class="ch-sub">Esportes Globo</div></div><span class="fmt fmt-fhd">FHD</span></div>
+      <div class="ch-card"><span class="ch-num">003</span><div class="ch-info"><div class="ch-name">ESPN</div><div class="ch-sub">ESPN Brasil</div></div><span class="fmt fmt-fhd">FHD</span></div>
+      <div class="ch-card"><span class="ch-num">004</span><div class="ch-info"><div class="ch-name">ESPN 2</div><div class="ch-sub">ESPN Brasil</div></div><span class="fmt fmt-hd">HD</span></div>
+      <div class="ch-card"><span class="ch-num">005</span><div class="ch-info"><div class="ch-name">Fox Sports</div><div class="ch-sub">Fox Brasil</div></div><span class="fmt fmt-fhd">FHD</span></div>
+      <div class="ch-card"><span class="ch-num">006</span><div class="ch-info"><div class="ch-name">Premiere</div><div class="ch-sub">Brasileirão</div></div><span class="fmt fmt-fhd">FHD</span></div>
+      <div class="ch-card"><span class="ch-num">007</span><div class="ch-info"><div class="ch-name">Combate</div><div class="ch-sub">MMA – UFC</div></div><span class="fmt fmt-fhd">FHD</span></div>
+      <div class="ch-card"><span class="ch-num">008</span><div class="ch-info"><div class="ch-name">DAZN</div><div class="ch-sub">Streaming Esportivo</div></div><span class="fmt fmt-4k">4K</span></div>
+      <div class="ch-card ch-card-more"><div class="ch-card-more-num">+380</div><div class="ch-card-more-lbl">+380 canais de esportes</div></div>
+    </div>
+  </div>
+
+  <div class="cat-section" id="noticias">
+    <div class="cat-heading">
+      <span class="cat-heading-dot" style="background:#2a8fd0;box-shadow:0 0 8px #2a8fd0"></span>
+      <h2>Notícias</h2>
+    </div>
+    <div class="ch-grid">
+      <div class="ch-card"><span class="ch-num">101</span><div class="ch-info"><div class="ch-name">GloboNews</div><div class="ch-sub">Grupo Globo</div></div><span class="fmt fmt-fhd">FHD</span></div>
+      <div class="ch-card"><span class="ch-num">102</span><div class="ch-info"><div class="ch-name">CNN Brasil</div><div class="ch-sub">CNN International</div></div><span class="fmt fmt-fhd">FHD</span></div>
+      <div class="ch-card"><span class="ch-num">103</span><div class="ch-info"><div class="ch-name">BandNews TV</div><div class="ch-sub">Grupo Bandeirantes</div></div><span class="fmt fmt-hd">HD</span></div>
+      <div class="ch-card"><span class="ch-num">104</span><div class="ch-info"><div class="ch-name">Record News</div><div class="ch-sub">Grupo Record</div></div><span class="fmt fmt-hd">HD</span></div>
+      <div class="ch-card"><span class="ch-num">105</span><div class="ch-info"><div class="ch-name">Jovem Pan News</div><div class="ch-sub">Jovem Pan</div></div><span class="fmt fmt-hd">HD</span></div>
+      <div class="ch-card"><span class="ch-num">106</span><div class="ch-info"><div class="ch-name">BBC News</div><div class="ch-sub">BBC World</div></div><span class="fmt fmt-fhd">FHD</span></div>
+      <div class="ch-card"><span class="ch-num">107</span><div class="ch-info"><div class="ch-name">SBT News</div><div class="ch-sub">SBT</div></div><span class="fmt fmt-hd">HD</span></div>
+      <div class="ch-card ch-card-more"><div class="ch-card-more-num">+210</div><div class="ch-card-more-lbl">+210 canais de notícias</div></div>
+    </div>
+  </div>
+
+  <div class="cat-section" id="entretenimento">
+    <div class="cat-heading">
+      <span class="cat-heading-dot" style="background:#9a5fc0;box-shadow:0 0 8px #9a5fc0"></span>
+      <h2>Entretenimento</h2>
+    </div>
+    <div class="ch-grid">
+      <div class="ch-card"><span class="ch-num">201</span><div class="ch-info"><div class="ch-name">TV Globo</div><div class="ch-sub">Rede Globo</div></div><span class="fmt fmt-fhd">FHD</span></div>
+      <div class="ch-card"><span class="ch-num">202</span><div class="ch-info"><div class="ch-name">SBT</div><div class="ch-sub">Sistema Brasileiro</div></div><span class="fmt fmt-fhd">FHD</span></div>
+      <div class="ch-card"><span class="ch-num">203</span><div class="ch-info"><div class="ch-name">Record TV</div><div class="ch-sub">Grupo Record</div></div><span class="fmt fmt-fhd">FHD</span></div>
+      <div class="ch-card"><span class="ch-num">204</span><div class="ch-info"><div class="ch-name">Band</div><div class="ch-sub">Grupo Bandeirantes</div></div><span class="fmt fmt-fhd">FHD</span></div>
+      <div class="ch-card"><span class="ch-num">205</span><div class="ch-info"><div class="ch-name">Multishow</div><div class="ch-sub">Grupo Globo</div></div><span class="fmt fmt-hd">HD</span></div>
+      <div class="ch-card"><span class="ch-num">206</span><div class="ch-info"><div class="ch-name">TNT</div><div class="ch-sub">Warner Bros.</div></div><span class="fmt fmt-fhd">FHD</span></div>
+      <div class="ch-card"><span class="ch-num">207</span><div class="ch-info"><div class="ch-name">Comedy Central</div><div class="ch-sub">Paramount</div></div><span class="fmt fmt-hd">HD</span></div>
+      <div class="ch-card ch-card-more"><div class="ch-card-more-num">+340</div><div class="ch-card-more-lbl">+340 canais de entretenimento</div></div>
+    </div>
+  </div>
+
+  <div class="cat-section" id="filmes-canais">
+    <div class="cat-heading">
+      <span class="cat-heading-dot" style="background:#FFC857;box-shadow:0 0 8px #FFC857"></span>
+      <h2>Filmes &amp; Séries</h2>
+    </div>
+    <div class="ch-grid">
+      <div class="ch-card"><span class="ch-num">301</span><div class="ch-info"><div class="ch-name">HBO</div><div class="ch-sub">Warner Bros. Discovery</div></div><span class="fmt fmt-4k">4K</span></div>
+      <div class="ch-card"><span class="ch-num">302</span><div class="ch-info"><div class="ch-name">HBO 2</div><div class="ch-sub">Warner Bros. Discovery</div></div><span class="fmt fmt-fhd">FHD</span></div>
+      <div class="ch-card"><span class="ch-num">303</span><div class="ch-info"><div class="ch-name">Telecine Premium</div><div class="ch-sub">Globosat / Paramount</div></div><span class="fmt fmt-4k">4K</span></div>
+      <div class="ch-card"><span class="ch-num">304</span><div class="ch-info"><div class="ch-name">Telecine Action</div><div class="ch-sub">Globosat</div></div><span class="fmt fmt-fhd">FHD</span></div>
+      <div class="ch-card"><span class="ch-num">305</span><div class="ch-info"><div class="ch-name">Paramount Channel</div><div class="ch-sub">Paramount Global</div></div><span class="fmt fmt-fhd">FHD</span></div>
+      <div class="ch-card"><span class="ch-num">306</span><div class="ch-info"><div class="ch-name">Sony Channel</div><div class="ch-sub">Sony Pictures</div></div><span class="fmt fmt-fhd">FHD</span></div>
+      <div class="ch-card"><span class="ch-num">307</span><div class="ch-info"><div class="ch-name">Star Channel</div><div class="ch-sub">Disney / ABC</div></div><span class="fmt fmt-fhd">FHD</span></div>
+      <div class="ch-card"><span class="ch-num">308</span><div class="ch-info"><div class="ch-name">Universal Channel</div><div class="ch-sub">NBCUniversal</div></div><span class="fmt fmt-hd">HD</span></div>
+      <div class="ch-card ch-card-more"><div class="ch-card-more-num">+295</div><div class="ch-card-more-lbl">+295 canais de filmes e séries</div></div>
+    </div>
+  </div>
+
+  <div class="cat-section" id="infantil-canais">
+    <div class="cat-heading">
+      <span class="cat-heading-dot" style="background:#22b04a;box-shadow:0 0 8px #22b04a"></span>
+      <h2>Infantil</h2>
+    </div>
+    <div class="ch-grid">
+      <div class="ch-card"><span class="ch-num">401</span><div class="ch-info"><div class="ch-name">Cartoon Network</div><div class="ch-sub">Warner Bros.</div></div><span class="fmt fmt-fhd">FHD</span></div>
+      <div class="ch-card"><span class="ch-num">402</span><div class="ch-info"><div class="ch-name">Disney Channel</div><div class="ch-sub">The Walt Disney Co.</div></div><span class="fmt fmt-fhd">FHD</span></div>
+      <div class="ch-card"><span class="ch-num">403</span><div class="ch-info"><div class="ch-name">Disney Junior</div><div class="ch-sub">The Walt Disney Co.</div></div><span class="fmt fmt-hd">HD</span></div>
+      <div class="ch-card"><span class="ch-num">404</span><div class="ch-info"><div class="ch-name">Nickelodeon</div><div class="ch-sub">Paramount Global</div></div><span class="fmt fmt-fhd">FHD</span></div>
+      <div class="ch-card"><span class="ch-num">405</span><div class="ch-info"><div class="ch-name">Nick Jr.</div><div class="ch-sub">Paramount Global</div></div><span class="fmt fmt-hd">HD</span></div>
+      <div class="ch-card"><span class="ch-num">406</span><div class="ch-info"><div class="ch-name">Discovery Kids</div><div class="ch-sub">Warner Bros. Discovery</div></div><span class="fmt fmt-hd">HD</span></div>
+      <div class="ch-card"><span class="ch-num">407</span><div class="ch-info"><div class="ch-name">Gloob</div><div class="ch-sub">Grupo Globo</div></div><span class="fmt fmt-hd">HD</span></div>
+      <div class="ch-card ch-card-more"><div class="ch-card-more-num">+180</div><div class="ch-card-more-lbl">+180 canais infantis</div></div>
+    </div>
+  </div>
+
+  <div class="cat-section" id="documentarios-canais">
+    <div class="cat-heading">
+      <span class="cat-heading-dot" style="background:#3a9a30;box-shadow:0 0 8px #3a9a30"></span>
+      <h2>Documentários</h2>
+    </div>
+    <div class="ch-grid">
+      <div class="ch-card"><span class="ch-num">501</span><div class="ch-info"><div class="ch-name">National Geographic</div><div class="ch-sub">Disney / NatGeo</div></div><span class="fmt fmt-4k">4K</span></div>
+      <div class="ch-card"><span class="ch-num">502</span><div class="ch-info"><div class="ch-name">Discovery Channel</div><div class="ch-sub">Warner Bros. Discovery</div></div><span class="fmt fmt-4k">4K</span></div>
+      <div class="ch-card"><span class="ch-num">503</span><div class="ch-info"><div class="ch-name">Discovery Science</div><div class="ch-sub">Warner Bros. Discovery</div></div><span class="fmt fmt-fhd">FHD</span></div>
+      <div class="ch-card"><span class="ch-num">504</span><div class="ch-info"><div class="ch-name">Animal Planet</div><div class="ch-sub">Warner Bros. Discovery</div></div><span class="fmt fmt-fhd">FHD</span></div>
+      <div class="ch-card"><span class="ch-num">505</span><div class="ch-info"><div class="ch-name">History Channel</div><div class="ch-sub">A&amp;E Networks</div></div><span class="fmt fmt-fhd">FHD</span></div>
+      <div class="ch-card"><span class="ch-num">506</span><div class="ch-info"><div class="ch-name">TLC</div><div class="ch-sub">Warner Bros. Discovery</div></div><span class="fmt fmt-hd">HD</span></div>
+      <div class="ch-card ch-card-more"><div class="ch-card-more-num">+165</div><div class="ch-card-more-lbl">+165 canais de documentários</div></div>
+    </div>
+  </div>
+
+  <div class="cat-section" id="musica">
+    <div class="cat-heading">
+      <span class="cat-heading-dot" style="background:#c050a0;box-shadow:0 0 8px #c050a0"></span>
+      <h2>Música</h2>
+    </div>
+    <div class="ch-grid">
+      <div class="ch-card"><span class="ch-num">601</span><div class="ch-info"><div class="ch-name">MTV Brasil</div><div class="ch-sub">Paramount Global</div></div><span class="fmt fmt-fhd">FHD</span></div>
+      <div class="ch-card"><span class="ch-num">602</span><div class="ch-info"><div class="ch-name">MTV Hits</div><div class="ch-sub">Paramount Global</div></div><span class="fmt fmt-hd">HD</span></div>
+      <div class="ch-card"><span class="ch-num">603</span><div class="ch-info"><div class="ch-name">VH1</div><div class="ch-sub">Paramount Global</div></div><span class="fmt fmt-hd">HD</span></div>
+      <div class="ch-card"><span class="ch-num">604</span><div class="ch-info"><div class="ch-name">Palco MP3 TV</div><div class="ch-sub">Brasil</div></div><span class="fmt fmt-hd">HD</span></div>
+      <div class="ch-card"><span class="ch-num">605</span><div class="ch-info"><div class="ch-name">Arte 1</div><div class="ch-sub">Globosat</div></div><span class="fmt fmt-hd">HD</span></div>
+      <div class="ch-card ch-card-more"><div class="ch-card-more-num">+140</div><div class="ch-card-more-lbl">+140 canais de música</div></div>
+    </div>
+  </div>
+
+  <div class="cat-section" id="internacional">
+    <div class="cat-heading">
+      <span class="cat-heading-dot" style="background:#2a80cc;box-shadow:0 0 8px #2a80cc"></span>
+      <h2>Internacional</h2>
+    </div>
+    <div class="ch-grid">
+      <div class="ch-card"><span class="ch-num">701</span><div class="ch-info"><div class="ch-name">RAI Uno</div><div class="ch-sub">&#127470;&#127481; Itália</div></div><span class="fmt fmt-fhd">FHD</span></div>
+      <div class="ch-card"><span class="ch-num">702</span><div class="ch-info"><div class="ch-name">TVE España</div><div class="ch-sub">&#127466;&#127480; Espanha</div></div><span class="fmt fmt-fhd">FHD</span></div>
+      <div class="ch-card"><span class="ch-num">703</span><div class="ch-info"><div class="ch-name">TV5 Monde</div><div class="ch-sub">&#127467;&#127479; França</div></div><span class="fmt fmt-fhd">FHD</span></div>
+      <div class="ch-card"><span class="ch-num">704</span><div class="ch-info"><div class="ch-name">RTP Internacional</div><div class="ch-sub">&#127477;&#127481; Portugal</div></div><span class="fmt fmt-fhd">FHD</span></div>
+      <div class="ch-card"><span class="ch-num">705</span><div class="ch-info"><div class="ch-name">Univision</div><div class="ch-sub">&#127482;&#127480; EUA Hispânico</div></div><span class="fmt fmt-fhd">FHD</span></div>
+      <div class="ch-card"><span class="ch-num">706</span><div class="ch-info"><div class="ch-name">NHK World</div><div class="ch-sub">&#127471;&#127477; Japão</div></div><span class="fmt fmt-fhd">FHD</span></div>
+      <div class="ch-card"><span class="ch-num">707</span><div class="ch-info"><div class="ch-name">Globo Internacional</div><div class="ch-sub">&#127463;&#127479; Grupo Globo</div></div><span class="fmt fmt-fhd">FHD</span></div>
+      <div class="ch-card ch-card-more"><div class="ch-card-more-num">+250</div><div class="ch-card-more-lbl">+250 canais internacionais</div></div>
+    </div>
+  </div>
+
+
+    <div class="grade-group-head">
+      <span class="section-tag">Sob demanda</span>
+      <h2>Filmes &amp; Séries</h2>
+      <p>Milhares de títulos entre filmes, séries e animes, atualizados constantemente.</p>
+    </div>
+
+  <div class="cat-section" id="acao">
+    <div class="cat-heading">
+      <span class="cat-heading-dot" style="background:#e5161b;box-shadow:0 0 8px #e5161b"></span>
+      <h2>Ação &amp; Aventura</h2>
+    </div>
+    <div class="stream-grid">
+      <div class="stream-card"><div class="stream-card-top"><span class="stream-num">001</span><span class="stream-name">John Wick</span></div><div class="stream-badges"><span class="badge-tag tag-acao">Ação</span><span class="badge-tag tag-thriller">Thriller</span></div></div>
+      <div class="stream-card"><div class="stream-card-top"><span class="stream-num">002</span><span class="stream-name">Mad Max: Fury Road</span></div><div class="stream-badges"><span class="badge-tag tag-acao">Ação</span><span class="badge-tag tag-drama">Pós-Apocalipse</span></div></div>
+      <div class="stream-card"><div class="stream-card-top"><span class="stream-num">003</span><span class="stream-name">Top Gun: Maverick</span></div><div class="stream-badges"><span class="badge-tag tag-acao">Ação</span><span class="badge-tag tag-drama">Drama</span></div></div>
+      <div class="stream-card"><div class="stream-card-top"><span class="stream-num">004</span><span class="stream-name">Missão: Impossível</span></div><div class="stream-badges"><span class="badge-tag tag-acao">Ação</span><span class="badge-tag tag-drama">Espionagem</span></div></div>
+      <div class="stream-card"><div class="stream-card-top"><span class="stream-num">005</span><span class="stream-name">Velozes &amp; Furiosos</span></div><div class="stream-badges"><span class="badge-tag tag-acao">Ação</span><span class="badge-tag tag-drama">Saga</span></div></div>
+      <div class="stream-card"><div class="stream-card-top"><span class="stream-num">006</span><span class="stream-name">Vingadores: Ultimato</span></div><div class="stream-badges"><span class="badge-tag tag-acao">Ação</span><span class="badge-tag tag-drama">Marvel</span></div></div>
+      <div class="stream-card"><div class="stream-card-top"><span class="stream-num">007</span><span class="stream-name">007: Sem Tempo Para Morrer</span></div><div class="stream-badges"><span class="badge-tag tag-drama">Espionagem</span><span class="badge-tag tag-thriller">Thriller</span></div></div>
+      <div class="stream-card"><div class="stream-card-top"><span class="stream-num">008</span><span class="stream-name">O Resgate do Soldado Ryan</span></div><div class="stream-badges"><span class="badge-tag tag-drama">Guerra</span><span class="badge-tag tag-drama">Drama</span></div></div>
+      <div class="stream-card stream-card-more"><div class="stream-card-more-num">+520</div><div class="stream-card-more-lbl">títulos de ação</div></div>
+    </div>
+  </div>
+
+  <div class="cat-section" id="drama">
+    <div class="cat-heading">
+      <span class="cat-heading-dot" style="background:#5a6fd0;box-shadow:0 0 8px #5a6fd0"></span>
+      <h2>Drama</h2>
+    </div>
+    <div class="stream-grid">
+      <div class="stream-card"><div class="stream-card-top"><span class="stream-num">101</span><span class="stream-name">O Poderoso Chefão</span></div><div class="stream-badges"><span class="badge-tag tag-drama">Drama</span><span class="badge-tag tag-drama">Crime</span></div></div>
+      <div class="stream-card"><div class="stream-card-top"><span class="stream-num">102</span><span class="stream-name">Forrest Gump</span></div><div class="stream-badges"><span class="badge-tag tag-drama">Drama</span><span class="badge-tag tag-comedia">Comédia</span></div></div>
+      <div class="stream-card"><div class="stream-card-top"><span class="stream-num">103</span><span class="stream-name">Cidade de Deus</span></div><div class="stream-badges"><span class="badge-tag tag-drama">Drama</span><span class="badge-tag tag-drama">Nacional</span></div></div>
+      <div class="stream-card"><div class="stream-card-top"><span class="stream-num">104</span><span class="stream-name">Tropa de Elite</span></div><div class="stream-badges"><span class="badge-tag tag-drama">Drama</span><span class="badge-tag tag-drama">Nacional</span></div></div>
+      <div class="stream-card"><div class="stream-card-top"><span class="stream-num">105</span><span class="stream-name">À Espera de um Milagre</span></div><div class="stream-badges"><span class="badge-tag tag-drama">Drama</span><span class="badge-tag tag-drama">Baseado em Fatos</span></div></div>
+      <div class="stream-card"><div class="stream-card-top"><span class="stream-num">106</span><span class="stream-name">O Discurso do Rei</span></div><div class="stream-badges"><span class="badge-tag tag-drama">Drama</span><span class="badge-tag tag-drama">Histórico</span></div></div>
+      <div class="stream-card"><div class="stream-card-top"><span class="stream-num">107</span><span class="stream-name">À Procura da Felicidade</span></div><div class="stream-badges"><span class="badge-tag tag-drama">Drama</span><span class="badge-tag tag-drama">Baseado em Fatos</span></div></div>
+      <div class="stream-card stream-card-more"><div class="stream-card-more-num">+810</div><div class="stream-card-more-lbl">títulos de drama</div></div>
+    </div>
+  </div>
+
+  <div class="cat-section" id="comedia">
+    <div class="cat-heading">
+      <span class="cat-heading-dot" style="background:#FFC857;box-shadow:0 0 8px #FFC857"></span>
+      <h2>Comédia</h2>
+    </div>
+    <div class="stream-grid">
+      <div class="stream-card"><div class="stream-card-top"><span class="stream-num">201</span><span class="stream-name">Se Beber, Não Case!</span></div><div class="stream-badges"><span class="badge-tag tag-comedia">Comédia</span></div></div>
+      <div class="stream-card"><div class="stream-card-top"><span class="stream-num">202</span><span class="stream-name">Superbad</span></div><div class="stream-badges"><span class="badge-tag tag-comedia">Comédia</span></div></div>
+      <div class="stream-card"><div class="stream-card-top"><span class="stream-num">203</span><span class="stream-name">O Lobo de Wall Street</span></div><div class="stream-badges"><span class="badge-tag tag-comedia">Comédia</span><span class="badge-tag tag-drama">Drama</span></div></div>
+      <div class="stream-card"><div class="stream-card-top"><span class="stream-num">204</span><span class="stream-name">Ace Ventura</span></div><div class="stream-badges"><span class="badge-tag tag-comedia">Comédia</span></div></div>
+      <div class="stream-card"><div class="stream-card-top"><span class="stream-num">205</span><span class="stream-name">Meu Malvado Favorito</span></div><div class="stream-badges"><span class="badge-tag tag-comedia">Comédia</span><span class="badge-tag tag-drama">Família</span></div></div>
+      <div class="stream-card"><div class="stream-card-top"><span class="stream-num">206</span><span class="stream-name">Uma Aventura Lego</span></div><div class="stream-badges"><span class="badge-tag tag-comedia">Comédia</span><span class="badge-tag tag-drama">Animação</span></div></div>
+      <div class="stream-card stream-card-more"><div class="stream-card-more-num">+615</div><div class="stream-card-more-lbl">títulos de comédia</div></div>
+    </div>
+  </div>
+
+  <div class="cat-section" id="terror">
+    <div class="cat-heading">
+      <span class="cat-heading-dot" style="background:#9040cc;box-shadow:0 0 8px #9040cc"></span>
+      <h2>Terror &amp; Suspense</h2>
+    </div>
+    <div class="stream-grid">
+      <div class="stream-card"><div class="stream-card-top"><span class="stream-num">301</span><span class="stream-name">Invocação do Mal</span></div><div class="stream-badges"><span class="badge-tag tag-terror">Terror</span><span class="badge-tag tag-drama">Baseado em Fatos</span></div></div>
+      <div class="stream-card"><div class="stream-card-top"><span class="stream-num">302</span><span class="stream-name">O Silêncio dos Inocentes</span></div><div class="stream-badges"><span class="badge-tag tag-thriller">Thriller</span><span class="badge-tag tag-terror">Terror</span></div></div>
+      <div class="stream-card"><div class="stream-card-top"><span class="stream-num">303</span><span class="stream-name">Get Out</span></div><div class="stream-badges"><span class="badge-tag tag-terror">Terror</span><span class="badge-tag tag-drama">Suspense</span></div></div>
+      <div class="stream-card"><div class="stream-card-top"><span class="stream-num">304</span><span class="stream-name">O Iluminado</span></div><div class="stream-badges"><span class="badge-tag tag-terror">Terror</span><span class="badge-tag tag-drama">Psicológico</span></div></div>
+      <div class="stream-card"><div class="stream-card-top"><span class="stream-num">305</span><span class="stream-name">Hereditário</span></div><div class="stream-badges"><span class="badge-tag tag-terror">Terror</span><span class="badge-tag tag-drama">Drama</span></div></div>
+      <div class="stream-card"><div class="stream-card-top"><span class="stream-num">306</span><span class="stream-name">Clube da Luta</span></div><div class="stream-badges"><span class="badge-tag tag-thriller">Thriller</span><span class="badge-tag tag-drama">Drama</span></div></div>
+      <div class="stream-card stream-card-more"><div class="stream-card-more-num">+405</div><div class="stream-card-more-lbl">títulos de terror e suspense</div></div>
+    </div>
+  </div>
+
+  <div class="cat-section" id="ficcao">
+    <div class="cat-heading">
+      <span class="cat-heading-dot" style="background:#3b8fce;box-shadow:0 0 8px #3b8fce"></span>
+      <h2>Ficção Científica</h2>
+    </div>
+    <div class="stream-grid">
+      <div class="stream-card"><div class="stream-card-top"><span class="stream-num">401</span><span class="stream-name">Interestelar</span></div><div class="stream-badges"><span class="badge-tag tag-fic">Ficção Científica</span><span class="badge-tag tag-drama">Drama</span></div></div>
+      <div class="stream-card"><div class="stream-card-top"><span class="stream-num">402</span><span class="stream-name">Duna</span></div><div class="stream-badges"><span class="badge-tag tag-fic">Sci-Fi</span><span class="badge-tag tag-drama">Épico</span></div></div>
+      <div class="stream-card"><div class="stream-card-top"><span class="stream-num">403</span><span class="stream-name">Matrix</span></div><div class="stream-badges"><span class="badge-tag tag-fic">Sci-Fi</span><span class="badge-tag tag-acao">Ação</span></div></div>
+      <div class="stream-card"><div class="stream-card-top"><span class="stream-num">404</span><span class="stream-name">Blade Runner 2049</span></div><div class="stream-badges"><span class="badge-tag tag-fic">Sci-Fi</span><span class="badge-tag tag-drama">Noir</span></div></div>
+      <div class="stream-card"><div class="stream-card-top"><span class="stream-num">405</span><span class="stream-name">Avatar: O Caminho da Água</span></div><div class="stream-badges"><span class="badge-tag tag-fic">Sci-Fi</span><span class="badge-tag tag-drama">Aventura</span></div></div>
+      <div class="stream-card"><div class="stream-card-top"><span class="stream-num">406</span><span class="stream-name">Oppenheimer</span></div><div class="stream-badges"><span class="badge-tag tag-drama">Drama</span><span class="badge-tag tag-drama">Histórico</span></div></div>
+      <div class="stream-card stream-card-more"><div class="stream-card-more-num">+355</div><div class="stream-card-more-lbl">títulos de ficção científica</div></div>
+    </div>
+  </div>
+
+  <div class="cat-section" id="series">
+    <div class="cat-heading">
+      <span class="cat-heading-dot" style="background:#8844cc;box-shadow:0 0 8px #8844cc"></span>
+      <h2>Séries</h2>
+    </div>
+    <div class="stream-grid">
+      <div class="stream-card"><div class="stream-card-top"><span class="stream-num">501</span><span class="stream-name">Breaking Bad</span></div><div class="stream-badges"><span class="badge-tag tag-serie">Série</span><span class="badge-tag tag-drama">Drama</span></div></div>
+      <div class="stream-card"><div class="stream-card-top"><span class="stream-num">502</span><span class="stream-name">Game of Thrones</span></div><div class="stream-badges"><span class="badge-tag tag-serie">Série</span><span class="badge-tag tag-drama">Fantasia</span></div></div>
+      <div class="stream-card"><div class="stream-card-top"><span class="stream-num">503</span><span class="stream-name">The Last of Us</span></div><div class="stream-badges"><span class="badge-tag tag-serie">Série</span><span class="badge-tag tag-drama">Pós-Apocalipse</span></div></div>
+      <div class="stream-card"><div class="stream-card-top"><span class="stream-num">504</span><span class="stream-name">Succession</span></div><div class="stream-badges"><span class="badge-tag tag-serie">Série</span><span class="badge-tag tag-drama">Drama</span></div></div>
+      <div class="stream-card"><div class="stream-card-top"><span class="stream-num">505</span><span class="stream-name">Stranger Things</span></div><div class="stream-badges"><span class="badge-tag tag-serie">Série</span><span class="badge-tag tag-fic">Sci-Fi</span></div></div>
+      <div class="stream-card"><div class="stream-card-top"><span class="stream-num">506</span><span class="stream-name">The Boys</span></div><div class="stream-badges"><span class="badge-tag tag-serie">Série</span><span class="badge-tag tag-drama">Super-Herói</span></div></div>
+      <div class="stream-card"><div class="stream-card-top"><span class="stream-num">507</span><span class="stream-name">House of the Dragon</span></div><div class="stream-badges"><span class="badge-tag tag-serie">Série</span><span class="badge-tag tag-drama">Fantasia</span></div></div>
+      <div class="stream-card stream-card-more"><div class="stream-card-more-num">+1.200</div><div class="stream-card-more-lbl">séries disponíveis</div></div>
+    </div>
+  </div>
+
+  <div class="cat-section" id="animes">
+    <div class="cat-heading">
+      <span class="cat-heading-dot" style="background:#40a0e0;box-shadow:0 0 8px #40a0e0"></span>
+      <h2>Animes</h2>
+    </div>
+    <div class="stream-grid">
+      <div class="stream-card"><div class="stream-card-top"><span class="stream-num">601</span><span class="stream-name">Attack on Titan</span></div><div class="stream-badges"><span class="badge-tag tag-ani">Anime</span><span class="badge-tag tag-acao">Ação</span></div></div>
+      <div class="stream-card"><div class="stream-card-top"><span class="stream-num">602</span><span class="stream-name">Demon Slayer</span></div><div class="stream-badges"><span class="badge-tag tag-ani">Anime</span><span class="badge-tag tag-drama">Shounen</span></div></div>
+      <div class="stream-card"><div class="stream-card-top"><span class="stream-num">603</span><span class="stream-name">One Piece</span></div><div class="stream-badges"><span class="badge-tag tag-ani">Anime</span><span class="badge-tag tag-drama">Aventura</span></div></div>
+      <div class="stream-card"><div class="stream-card-top"><span class="stream-num">604</span><span class="stream-name">Naruto Shippuden</span></div><div class="stream-badges"><span class="badge-tag tag-ani">Anime</span><span class="badge-tag tag-drama">Shounen</span></div></div>
+      <div class="stream-card"><div class="stream-card-top"><span class="stream-num">605</span><span class="stream-name">Jujutsu Kaisen</span></div><div class="stream-badges"><span class="badge-tag tag-ani">Anime</span><span class="badge-tag tag-drama">Sobrenatural</span></div></div>
+      <div class="stream-card"><div class="stream-card-top"><span class="stream-num">606</span><span class="stream-name">Dragon Ball Super</span></div><div class="stream-badges"><span class="badge-tag tag-ani">Anime</span><span class="badge-tag tag-drama">Clássico</span></div></div>
+      <div class="stream-card stream-card-more"><div class="stream-card-more-num">+700</div><div class="stream-card-more-lbl">títulos de anime</div></div>
+    </div>
+  </div>
+
+  <div class="cat-section" id="infantil-vod">
+    <div class="cat-heading">
+      <span class="cat-heading-dot" style="background:#22b04a;box-shadow:0 0 8px #22b04a"></span>
+      <h2>Infantil</h2>
+    </div>
+    <div class="stream-grid">
+      <div class="stream-card"><div class="stream-card-top"><span class="stream-num">701</span><span class="stream-name">Rei Leão</span></div><div class="stream-badges"><span class="badge-tag tag-infantil">Infantil</span><span class="badge-tag tag-drama">Animação</span></div></div>
+      <div class="stream-card"><div class="stream-card-top"><span class="stream-num">702</span><span class="stream-name">Frozen</span></div><div class="stream-badges"><span class="badge-tag tag-infantil">Infantil</span><span class="badge-tag tag-drama">Disney</span></div></div>
+      <div class="stream-card"><div class="stream-card-top"><span class="stream-num">703</span><span class="stream-name">Moana</span></div><div class="stream-badges"><span class="badge-tag tag-infantil">Infantil</span><span class="badge-tag tag-drama">Disney</span></div></div>
+      <div class="stream-card"><div class="stream-card-top"><span class="stream-num">704</span><span class="stream-name">Toy Story</span></div><div class="stream-badges"><span class="badge-tag tag-infantil">Infantil</span><span class="badge-tag tag-drama">Pixar</span></div></div>
+      <div class="stream-card"><div class="stream-card-top"><span class="stream-num">705</span><span class="stream-name">Encanto</span></div><div class="stream-badges"><span class="badge-tag tag-infantil">Infantil</span><span class="badge-tag tag-drama">Disney</span></div></div>
+      <div class="stream-card"><div class="stream-card-top"><span class="stream-num">706</span><span class="stream-name">Como Treinar o Seu Dragão</span></div><div class="stream-badges"><span class="badge-tag tag-infantil">Infantil</span><span class="badge-tag tag-drama">Aventura</span></div></div>
+      <div class="stream-card stream-card-more"><div class="stream-card-more-num">+400</div><div class="stream-card-more-lbl">títulos infantis</div></div>
+    </div>
+  </div>
+
+  <div class="cat-section" id="documentarios-vod">
+    <div class="cat-heading">
+      <span class="cat-heading-dot" style="background:#3a9a30;box-shadow:0 0 8px #3a9a30"></span>
+      <h2>Documentários</h2>
+    </div>
+    <div class="stream-grid">
+      <div class="stream-card"><div class="stream-card-top"><span class="stream-num">801</span><span class="stream-name">Free Solo</span></div><div class="stream-badges"><span class="badge-tag tag-doc">Documentário</span><span class="badge-tag tag-drama">Esporte</span></div></div>
+      <div class="stream-card"><div class="stream-card-top"><span class="stream-num">802</span><span class="stream-name">The Last Dance</span></div><div class="stream-badges"><span class="badge-tag tag-doc">Documentário</span><span class="badge-tag tag-drama">NBA</span></div></div>
+      <div class="stream-card"><div class="stream-card-top"><span class="stream-num">803</span><span class="stream-name">13ª Emenda</span></div><div class="stream-badges"><span class="badge-tag tag-doc">Documentário</span><span class="badge-tag tag-drama">Social</span></div></div>
+      <div class="stream-card"><div class="stream-card-top"><span class="stream-num">804</span><span class="stream-name">Planeta Terra III</span></div><div class="stream-badges"><span class="badge-tag tag-doc">Documentário</span><span class="badge-tag tag-drama">Natureza</span></div></div>
+      <div class="stream-card"><div class="stream-card-top"><span class="stream-num">805</span><span class="stream-name">Making a Murderer</span></div><div class="stream-badges"><span class="badge-tag tag-doc">Documentário</span><span class="badge-tag tag-drama">Crime</span></div></div>
+      <div class="stream-card stream-card-more"><div class="stream-card-more-num">+300</div><div class="stream-card-more-lbl">documentários disponíveis</div></div>
+    </div>
+  </div>
+
+
+  </div>
+
+  <div class="final-cta grade-cta">
+    <h2>Gostou do que viu? Isso é só uma amostra.</h2>
+    <p>Assine o Dezpila e tenha acesso completo a mais de 60 mil conteúdos em qualquer dispositivo.</p>
+    <a href="index.html#planos" class="btn btn-primary">Ver planos</a>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col footer-brand">
+        <a href="index.html" class="logo"><span class="logo-dez">DEZ</span><span class="logo-pila">PILA</span></a>
+        <p>São mais de 60 mil conteúdos disponíveis para você! Conheça nossa plataforma e se surpreenda!</p>
+      </div>
+      <div class="footer-col">
+        <h3>Site</h3>
+        <a href="index.html">Início</a>
+        <a href="sobre.html">Sobre</a>
+        <a href="grade.html">Grade de conteúdos</a>
+        <a href="index.html#planos">Planos</a>
+      </div>
+      <div class="footer-col">
+        <h3>Ajuda</h3>
+        <a href="faq.html">FAQ</a>
+        <a href="guia.html">Guia de uso</a>
+        <a href="suporte.html">Suporte</a>
+      </div>
+      <div class="footer-col">
+        <h3>Legal</h3>
+        <a href="termos.html">Termos de uso</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Dezpila. Todos os direitos reservados.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="modal-overlay" id="renewModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>RENOVAR ACESSO</h3>
+      <button class="modal-close" data-close-modal="renewModal" aria-label="Fechar">✕</button>
+    </div>
+    <p>Informe o e-mail que você usou na compra. Vamos buscar seu link de renovação.</p>
+    <form id="renewForm">
+      <label class="field-label" for="renewEmail">E-mail da compra</label>
+      <input class="field-input" type="email" id="renewEmail" placeholder="seu@email.com" required>
+      <div class="cf-turnstile" data-sitekey="0x4AAAAAAD0IzJ9u-tzCLZve" data-callback="onTurnstileRenew"></div>
+      <div class="modal-status" id="renewStatus"></div>
+      <button type="submit" class="btn btn-primary btn-block">Buscar link</button>
+    </form>
+  </div>
+</div>
+
+<div class="modal-overlay" id="accessModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>JÁ SOU ASSINANTE</h3>
+      <button class="modal-close" data-close-modal="accessModal" aria-label="Fechar">✕</button>
+    </div>
+    <p>Informe seu e-mail de cadastro. Se encontrarmos seu cadastro, te levamos direto pro seu painel de acesso.</p>
+    <form id="accessForm">
+      <label class="field-label" for="accessEmail">Seu e-mail</label>
+      <input class="field-input" type="email" id="accessEmail" placeholder="seu@email.com" required>
+      <div class="cf-turnstile" data-sitekey="0x4AAAAAAD0IzJ9u-tzCLZve" data-callback="onTurnstileAccess"></div>
+      <div class="modal-status" id="accessStatus"></div>
+      <button type="submit" class="btn btn-primary btn-block">Buscar meus dados</button>
+    </form>
+  </div>
+</div>
+
+<a href="https://dezpila-app.site/suporte/" target="_blank" rel="noopener" class="whatsapp-float" aria-label="Falar no WhatsApp">
+  <span class="whatsapp-tooltip">Precisa de Ajuda?</span>
+  <svg viewBox="0 0 24 24" fill="#fff"><path d="M17.5 14.4c-.3-.1-1.6-.8-1.9-.9-.2-.1-.4-.1-.6.1-.2.3-.7.9-.8 1-.2.2-.3.2-.5.1-.3-.1-1.2-.4-2.2-1.4-.8-.7-1.4-1.6-1.5-1.9-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.2-.4.1-.2 0-.3 0-.4-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.1 0 1.2.9 2.4 1 2.6.1.2 1.8 2.7 4.3 3.8.6.3 1.1.4 1.4.5.6.2 1.2.2 1.6.1.5-.1 1.6-.6 1.8-1.3.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.6 1.4 5.1L2 22l5-1.3c1.4.8 3.1 1.2 4.9 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.6 0-3.1-.4-4.5-1.2l-.3-.2-3 .8.8-2.9-.2-.3C4 15 3.5 13.5 3.5 12c0-4.7 3.8-8.5 8.5-8.5s8.5 3.8 8.5 8.5-3.8 8.5-8.5 8.5z"/></svg>
+</a>
+<script src="assets/js/main8d0c.js?v=26"></script>
+</body>
+
+<!-- Mirrored from https://dezpila.app/grade.html by HTTrack Website Copier/3.x [XR&CO], Fri, 11 Dec 2026 14:02:56 GMT -->
+</html>
