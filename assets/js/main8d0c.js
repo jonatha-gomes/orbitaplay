@@ -151,7 +151,7 @@ document.addEventListener('DOMContentLoaded', function(){
         status.className = 'modal-status show success';
       })
       .catch(function(err){
-        console.error('Dezpila modal error:', err);
+        console.error('Órbita Play modal error:', err);
         submitBtn.disabled = false;
         status.textContent = 'Não conseguimos completar agora. Tente novamente ou fale com o suporte.';
         status.className = 'modal-status show error';
@@ -235,7 +235,7 @@ document.addEventListener('DOMContentLoaded', function(){
         }
       })
       .catch(function(err){
-        console.error('Dezpila modal error:', err);
+        console.error('Órbita Play modal error:', err);
         submitBtn.disabled = false;
         status.textContent = 'Não conseguimos completar agora. Tente novamente ou fale com o suporte.';
         status.className = 'modal-status show error';

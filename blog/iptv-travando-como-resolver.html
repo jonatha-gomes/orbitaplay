@@ -1,165 +1,342 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 
-<!-- Mirrored from https://dezpila.app/blog/iptv-travando-como-resolver.html by HTTrack Website Copier/3.x [XR&CO], Fri, 11 Dec 2026 14:03:04 GMT -->
+<!-- Mirrored from https://Órbita Play.app/blog/iptv-travando-como-resolver.html by HTTrack Website Copier/3.x [XR&CO], Fri, 11 Dec 2026 14:03:04 GMT -->
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Travando na DezPila? Causas e soluções | Blog Dezpila</title>
-<meta name="description" content="As 5 situações que mais causam travamento na DezPila e como resolver cada uma, passo a passo.">
-<link rel="canonical" href="iptv-travando-como-resolver.html">
-<meta name="robots" content="index, follow">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Travando na Órbita Play? Causas e soluções | Blog Órbita Play</title>
+  <meta name="description"
+    content="As 5 situações que mais causam travamento na Órbita Play e como resolver cada uma, passo a passo.">
+  <link rel="canonical" href="iptv-travando-como-resolver.html">
+  <meta name="robots" content="index, follow">
 
-<link rel="preload" href="../assets/fonts/anton-v27-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/style2dac.css?v=21">
+  <link rel="preload" href="../assets/fonts/anton-v27-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/style2dac.css?v=21">
 
-<style>
-.article-hero{ padding:40px 0 0; }
-.article-hero .post-tag{ display:inline-block; font-family:var(--display); font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--red-text); background:var(--red-glow); padding:4px 10px; border-radius:6px; margin:18px 0 14px; }
-.article-hero h1{ font-family:'Anton',sans-serif; font-size:clamp(1.8rem,5vw,2.6rem); line-height:1.12; color:#fff; text-transform:none; max-width:720px; }
-.article-meta{ font-family:var(--display); font-size:0.8rem; color:var(--text-muted); margin-top:16px; display:flex; gap:10px; align-items:center; }
-.article-meta .dot{ width:4px; height:4px; border-radius:50%; background:var(--text-muted); }
+  <style>
+    .article-hero {
+      padding: 40px 0 0;
+    }
 
-.article-cover{ max-width:720px; margin:28px auto 0; }
-.article-cover img{ width:100%; border-radius:var(--radius); border:1px solid var(--border); }
+    .article-hero .post-tag {
+      display: inline-block;
+      font-family: var(--display);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--red-text);
+      background: var(--red-glow);
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin: 18px 0 14px;
+    }
 
-.prose{ max-width:720px; margin:0 auto; padding:32px 0 24px; }
-.prose h2{ font-family:'Anton',sans-serif; font-size:1.5rem; color:#fff; text-transform:none; margin:36px 0 14px; line-height:1.18; }
-.prose p{ color:#d8d6dc; font-size:1rem; margin-bottom:16px; }
-.prose ul,.prose ol{ color:#d8d6dc; font-size:1rem; margin:0 0 16px 22px; }
-.prose li{ margin-bottom:8px; }
-.prose strong{ color:#fff; }
+    .article-hero h1 {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(1.8rem, 5vw, 2.6rem);
+      line-height: 1.12;
+      color: #fff;
+      text-transform: none;
+      max-width: 720px;
+    }
 
-.cause-list{ display:grid; gap:14px; margin:20px 0 12px; }
-.cause-card{ background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px 24px; display:flex; gap:16px; }
-.cause-num{ font-family:var(--display); font-size:1.4rem; font-weight:700; color:var(--red-text); flex-shrink:0; }
-.cause-body h3{ font-family:var(--body); font-size:1rem; font-weight:600; color:#fff; margin-bottom:6px; }
-.cause-body p{ color:var(--text-muted); font-size:0.9rem; margin:0; }
+    .article-meta {
+      font-family: var(--display);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 16px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
 
-.related{ max-width:720px; margin:0 auto 60px; }
-.related h3{ font-family:'Anton',sans-serif; font-size:1.2rem; color:#fff; text-transform:none; margin-bottom:14px; }
-.related-list a{ display:block; padding:13px 0; border-bottom:1px solid var(--border); font-family:var(--display); font-size:0.9rem; color:var(--text); }
-.related-list a:hover{ color:var(--red-text); }
-.related-list a span{ display:block; font-size:0.78rem; color:var(--text-muted); margin-top:3px; }
+    .article-meta .dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--text-muted);
+    }
 
-.menu-toggle .bars{ width:18px; height:2px; background:var(--text); border-radius:2px; position:relative; }
-.menu-toggle .bars::before,.menu-toggle .bars::after{ content:''; position:absolute; left:0; width:18px; height:2px; background:var(--text); border-radius:2px; }
-.menu-toggle .bars::before{ top:-6px; }
-.menu-toggle .bars::after{ top:6px; }
-</style>
+    .article-cover {
+      max-width: 720px;
+      margin: 28px auto 0;
+    }
+
+    .article-cover img {
+      width: 100%;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+
+    .prose {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 32px 0 24px;
+    }
+
+    .prose h2 {
+      font-family: 'Anton', sans-serif;
+      font-size: 1.5rem;
+      color: #fff;
+      text-transform: none;
+      margin: 36px 0 14px;
+      line-height: 1.18;
+    }
+
+    .prose p {
+      color: #d8d6dc;
+      font-size: 1rem;
+      margin-bottom: 16px;
+    }
+
+    .prose ul,
+    .prose ol {
+      color: #d8d6dc;
+      font-size: 1rem;
+      margin: 0 0 16px 22px;
+    }
+
+    .prose li {
+      margin-bottom: 8px;
+    }
+
+    .prose strong {
+      color: #fff;
+    }
+
+    .cause-list {
+      display: grid;
+      gap: 14px;
+      margin: 20px 0 12px;
+    }
+
+    .cause-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      display: flex;
+      gap: 16px;
+    }
+
+    .cause-num {
+      font-family: var(--display);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--red-text);
+      flex-shrink: 0;
+    }
+
+    .cause-body h3 {
+      font-family: var(--body);
+      font-size: 1rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .cause-body p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin: 0;
+    }
+
+    .related {
+      max-width: 720px;
+      margin: 0 auto 60px;
+    }
+
+    .related h3 {
+      font-family: 'Anton', sans-serif;
+      font-size: 1.2rem;
+      color: #fff;
+      text-transform: none;
+      margin-bottom: 14px;
+    }
+
+    .related-list a {
+      display: block;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--display);
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .related-list a:hover {
+      color: var(--red-text);
+    }
+
+    .related-list a span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .menu-toggle .bars {
+      width: 18px;
+      height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      position: relative;
+    }
+
+    .menu-toggle .bars::before,
+    .menu-toggle .bars::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      width: 18px;
+      height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+    }
+
+    .menu-toggle .bars::before {
+      top: -6px;
+    }
+
+    .menu-toggle .bars::after {
+      top: 6px;
+    }
+  </style>
 </head>
+
 <body>
 
-<header>
-  <div class="nav container">
-    <a href="../index.html" class="logo"><span class="logo-dez">DEZ</span><span class="logo-pila">PILA</span></a>
-    <nav class="nav-links">
-      <a href="../index.html">Início</a>
-      <a href="../sobre.html">Sobre</a>
-      <a href="../grade.html">Grade de Conteúdo</a>
-      <a href="../index.html#planos">Planos</a>
-      <a href="../faq.html">FAQ</a>
-      <a href="../guia.html">Guia</a>
-      <a href="index.html" class="active">Blog</a>
-      <a href="../suporte.html">Suporte</a>
-    </nav>
-    <div class="nav-actions">
-      <button class="menu-toggle" aria-label="Abrir menu"><span class="bars"></span></button>
+  <header>
+    <div class="nav container">
+      <a href="../index.html" class="logo"><span class="logo-dez">ÓRBITA</span><span class="logo-pila"> PLAY</span></a>
+      <nav class="nav-links">
+        <a href="../index.html">Início</a>
+        <a href="../sobre.html">Sobre</a>
+        <a href="../grade.html">Grade de Conteúdo</a>
+        <a href="../index.html#planos">Planos</a>
+        <a href="../faq.html">FAQ</a>
+        <a href="../guia.html">Guia</a>
+        <a href="index.html" class="active">Blog</a>
+        <a href="../suporte.html">Suporte</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="menu-toggle" aria-label="Abrir menu"><span class="bars"></span></button>
+      </div>
     </div>
-  </div>
-</header>
+  </header>
 
-<main class="container">
-  <article class="article-hero">
-    <a href="index.html" class="back-link">← Voltar pro blog</a>
-    <span class="post-tag">Dicas</span>
-    <h1>Travando na DezPila? Veja as causas mais comuns</h1>
-    <div class="article-meta">
-      <span>Equipe Dezpila</span>
-      <span class="dot"></span>
-      <span>Atualizado em julho de 2026</span>
-      <span class="dot"></span>
-      <span>5 min de leitura</span>
-    </div>
-
-    <div class="article-cover">
-      <img src="imagens/iptv-travando-capa.jpg" alt="Tela de TV travada durante uma transmissão de streaming" loading="eager">
-    </div>
-
-    <div class="prose">
-      <p>Travamento é a reclamação mais comum de quem assiste qualquer tipo de streaming. Na grande maioria dos casos, a causa não está no serviço em si, mas em algo simples de resolver do seu lado. Veja as 5 situações mais frequentes e como corrigir cada uma.</p>
-
-      <div class="cause-list">
-        <div class="cause-card">
-          <span class="cause-num">01</span>
-          <div class="cause-body">
-            <h3>Internet instável ou lenta</h3>
-            <p>É a causa mais comum. Teste sua velocidade e veja em <a href="qual-internet-preciso-para-iptv.html">qual internet você precisa para assistir sem travar</a>. Se possível, prefira conexão cabeada em vez de Wi-Fi.</p>
-          </div>
-        </div>
-        <div class="cause-card">
-          <span class="cause-num">02</span>
-          <div class="cause-body">
-            <h3>Muitos aparelhos usando a rede ao mesmo tempo</h3>
-            <p>Downloads, jogos online ou outras pessoas assistindo streaming na mesma rede dividem a banda disponível. Feche aplicativos que não estão em uso durante a transmissão.</p>
-          </div>
-        </div>
-        <div class="cause-card">
-          <span class="cause-num">03</span>
-          <div class="cause-body">
-            <h3>Wi-Fi longe do roteador</h3>
-            <p>Paredes e distância enfraquecem o sinal. Aproxime o aparelho do roteador ou, melhor ainda, use cabo de rede direto na TV/TV Box.</p>
-          </div>
-        </div>
-        <div class="cause-card">
-          <span class="cause-num">04</span>
-          <div class="cause-body">
-            <h3>Aplicativo desatualizado ou com cache cheio</h3>
-            <p>Vá nas configurações do aparelho, encontre o aplicativo e limpe o cache. Verifique também se existe uma atualização disponível na loja de aplicativos.</p>
-          </div>
-        </div>
-        <div class="cause-card">
-          <span class="cause-num">05</span>
-          <div class="cause-body">
-            <h3>Aparelho de transmissão sobrecarregado</h3>
-            <p>TV Boxes e Smart TVs mais antigas podem travar com muitos apps abertos ao mesmo tempo. Reinicie o aparelho periodicamente para liberar memória.</p>
-          </div>
-        </div>
+  <main class="container">
+    <article class="article-hero">
+      <a href="index.html" class="back-link">← Voltar pro blog</a>
+      <span class="post-tag">Dicas</span>
+      <h1>Travando na Órbita Play? Veja as causas mais comuns</h1>
+      <div class="article-meta">
+        <span>Equipe Órbita Play</span>
+        <span class="dot"></span>
+        <span>Atualizado em julho de 2026</span>
+        <span class="dot"></span>
+        <span>5 min de leitura</span>
       </div>
 
-      <h2>Teste rápido para descobrir se o problema é a internet</h2>
-      <p>Abra outro aplicativo de streaming (qualquer um) no mesmo aparelho e mesma rede. Se ele também travar, o problema está na conexão, não na DezPila. Se só a DezPila travar, tente trocar de aplicativo ou reiniciar o roteador antes de entrar em contato com o suporte.</p>
+      <div class="article-cover">
+        <img src="imagens/iptv-travando-capa.jpg" alt="Tela de TV travada durante uma transmissão de streaming"
+          loading="eager">
+      </div>
+
+      <div class="prose">
+        <p>Travamento é a reclamação mais comum de quem assiste qualquer tipo de streaming. Na grande maioria dos casos,
+          a causa não está no serviço em si, mas em algo simples de resolver do seu lado. Veja as 5 situações mais
+          frequentes e como corrigir cada uma.</p>
+
+        <div class="cause-list">
+          <div class="cause-card">
+            <span class="cause-num">01</span>
+            <div class="cause-body">
+              <h3>Internet instável ou lenta</h3>
+              <p>É a causa mais comum. Teste sua velocidade e veja em <a
+                  href="qual-internet-preciso-para-iptv.html">qual internet você precisa para assistir sem travar</a>.
+                Se possível, prefira conexão cabeada em vez de Wi-Fi.</p>
+            </div>
+          </div>
+          <div class="cause-card">
+            <span class="cause-num">02</span>
+            <div class="cause-body">
+              <h3>Muitos aparelhos usando a rede ao mesmo tempo</h3>
+              <p>Downloads, jogos online ou outras pessoas assistindo streaming na mesma rede dividem a banda
+                disponível. Feche aplicativos que não estão em uso durante a transmissão.</p>
+            </div>
+          </div>
+          <div class="cause-card">
+            <span class="cause-num">03</span>
+            <div class="cause-body">
+              <h3>Wi-Fi longe do roteador</h3>
+              <p>Paredes e distância enfraquecem o sinal. Aproxime o aparelho do roteador ou, melhor ainda, use cabo de
+                rede direto na TV/TV Box.</p>
+            </div>
+          </div>
+          <div class="cause-card">
+            <span class="cause-num">04</span>
+            <div class="cause-body">
+              <h3>Aplicativo desatualizado ou com cache cheio</h3>
+              <p>Vá nas configurações do aparelho, encontre o aplicativo e limpe o cache. Verifique também se existe uma
+                atualização disponível na loja de aplicativos.</p>
+            </div>
+          </div>
+          <div class="cause-card">
+            <span class="cause-num">05</span>
+            <div class="cause-body">
+              <h3>Aparelho de transmissão sobrecarregado</h3>
+              <p>TV Boxes e Smart TVs mais antigas podem travar com muitos apps abertos ao mesmo tempo. Reinicie o
+                aparelho periodicamente para liberar memória.</p>
+            </div>
+          </div>
+        </div>
+
+        <h2>Teste rápido para descobrir se o problema é a internet</h2>
+        <p>Abra outro aplicativo de streaming (qualquer um) no mesmo aparelho e mesma rede. Se ele também travar, o
+          problema está na conexão, não na Órbita Play. Se só a Órbita Play travar, tente trocar de aplicativo ou
+          reiniciar o
+          roteador antes de entrar em contato com o suporte.</p>
+
+        <div class="callout">
+          <p><strong>Continua travando mesmo depois de testar tudo isso?</strong> Fale com o <a
+              href="../suporte.html">suporte Órbita Play</a> — muitas vezes é algo pontual e rápido de resolver do nosso
+            lado.</p>
+        </div>
+      </div>
 
       <div class="callout">
-        <p><strong>Continua travando mesmo depois de testar tudo isso?</strong> Fale com o <a href="../suporte.html">suporte Dezpila</a> — muitas vezes é algo pontual e rápido de resolver do nosso lado.</p>
+        <p><strong>Ainda não é assinante?</strong> Veja os planos disponíveis e comece a assistir hoje mesmo.</p>
+        <a href="../index.html#planos" class="btn btn-primary" style="margin-top:18px;">Ver planos</a>
       </div>
-    </div>
 
-    <div class="callout">
-      <p><strong>Ainda não é assinante?</strong> Veja os planos disponíveis e comece a assistir hoje mesmo.</p>
-      <a href="../index.html#planos" class="btn btn-primary" style="margin-top:18px;">Ver planos</a>
-    </div>
-
-    <div class="related">
-      <h3>Continue lendo</h3>
-      <div class="related-list">
-        <a href="qual-internet-preciso-para-iptv.html">Qual internet você precisa <span>Recomendações por qualidade de imagem</span></a>
-        <a href="como-instalar-smart-tv.html">Como instalar na Smart TV <span>Passo a passo em menos de 5 minutos</span></a>
-        <a href="iptv-em-tv-box-celular-pc.html">DezPila no TV Box, celular e computador <span>Instalação nos outros aparelhos mais usados</span></a>
+      <div class="related">
+        <h3>Continue lendo</h3>
+        <div class="related-list">
+          <a href="qual-internet-preciso-para-iptv.html">Qual internet você precisa <span>Recomendações por qualidade de
+              imagem</span></a>
+          <a href="como-instalar-smart-tv.html">Como instalar na Smart TV <span>Passo a passo em menos de 5
+              minutos</span></a>
+          <a href="iptv-em-tv-box-celular-pc.html">Órbita Play no TV Box, celular e computador <span>Instalação nos
+              outros
+              aparelhos mais usados</span></a>
+        </div>
       </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container footer-bottom">
+      <span>© 2026 Órbita Play</span>
+      <span><a href="../index.html">Voltar ao site</a> · <a href="../suporte.html">Suporte</a></span>
     </div>
-  </article>
-</main>
+  </footer>
 
-<footer>
-  <div class="container footer-bottom">
-    <span>© 2026 Dezpila</span>
-    <span><a href="../index.html">Voltar ao site</a> · <a href="../suporte.html">Suporte</a></span>
-  </div>
-</footer>
-
-<script src="../assets/js/main7893.js?v=24"></script>
+  <script src="../assets/js/main7893.js?v=24"></script>
 </body>
 
-<!-- Mirrored from https://dezpila.app/blog/iptv-travando-como-resolver.html by HTTrack Website Copier/3.x [XR&CO], Fri, 11 Dec 2026 14:03:04 GMT -->
+<!-- Mirrored from https://Órbita Play.app/blog/iptv-travando-como-resolver.html by HTTrack Website Copier/3.x [XR&CO], Fri, 11 Dec 2026 14:03:04 GMT -->
+
 </html>

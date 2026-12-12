@@ -1,70 +1,73 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 
-<!-- Mirrored from https://dezpila.app/checkout.html?plano=mensal by HTTrack Website Copier/3.x [XR&CO], Fri, 11 Dec 2026 14:03:02 GMT -->
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Checkout — Dezpila</title>
-<meta name="description" content="Finalize sua assinatura Dezpila com PIX.">
-<meta name="theme-color" content="#060606">
-<meta name="robots" content="noindex">
-<link rel="preconnect" href="https://fonts.googleapis.com/">
-<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Space+Grotesk:wght@500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/stylee5bf.css?v=12">
-<script src="../challenges.cloudflare.com/turnstile/v0/b/9bc446e81c12/api.js" async defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout — Órbita Play</title>
+  <meta name="description" content="Finalize sua assinatura Órbita Play com PIX.">
+  <meta name="theme-color" content="#060606">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Space+Grotesk:wght@500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/stylee5bf.css?v=12">
+  <script src="../challenges.cloudflare.com/turnstile/v0/b/9bc446e81c12/api.js" async defer></script>
 </head>
+
 <body class="checkout-body">
 
-<main class="checkout-page">
-  <div class="checkout-wrap">
-    <div class="checkout-card">
+  <main class="checkout-page">
+    <div class="checkout-wrap">
+      <div class="checkout-card">
 
-      <a href="index.html#planos" class="back-link">← Voltar aos planos</a>
-      <h1 class="checkout-title">Seus dados</h1>
-      <p class="checkout-subtitle">Preencha seus dados e pague na hora com PIX.</p>
+        <a href="index.html#planos" class="back-link">← Voltar aos planos</a>
+        <h1 class="checkout-title">Seus dados</h1>
+        <p class="checkout-subtitle">Preencha seus dados e pague na hora com PIX.</p>
 
-      <div class="checkout-summary" id="checkoutSummary">
-        <div class="checkout-loading">Carregando plano...</div>
+        <div class="checkout-summary" id="checkoutSummary">
+          <div class="checkout-loading">Carregando plano...</div>
+        </div>
+
+        <form class="checkout-form" id="checkoutForm" style="display:none;">
+          <div class="field-group">
+            <label class="field-label" for="ckNome">Nome completo</label>
+            <input class="field-input" type="text" id="ckNome" placeholder="Seu nome completo" required>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="ckEmail">E-mail</label>
+            <input class="field-input" type="email" id="ckEmail" placeholder="seu@email.com" required>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="ckWhatsapp">WhatsApp</label>
+            <input class="field-input" type="text" id="ckWhatsapp" inputmode="numeric" placeholder="(00) 00000-0000"
+              required>
+          </div>
+
+          <div class="cf-turnstile" data-sitekey="0x4AAAAAAD0IzJ9u-tzCLZve" data-callback="onTurnstileCheckout"></div>
+
+          <div class="checkout-error" id="checkoutError"></div>
+
+          <button type="submit" class="btn btn-primary btn-block" id="checkoutSubmit">Gerar PIX →</button>
+        </form>
+
+        <div class="pix-box" id="pixBox" style="display:none;">
+          <div class="pix-qr"><img id="pixQrImg" src="#" alt="QR Code PIX"></div>
+          <div class="pix-copia-label">PIX Copia e Cola</div>
+          <div class="pix-copia-box" id="pixCopiaCola"></div>
+          <button type="button" class="btn btn-outline-strong btn-block" id="pixCopiarBtn">Copiar código</button>
+          <div class="pix-status aguardando" id="pixStatus">⏳ Aguardando pagamento...</div>
+          <button type="button" class="btn btn-outline-strong btn-block" id="pixVerificarBtn" style="margin-top:8px;">Já
+            paguei, verificar agora</button>
+        </div>
+
       </div>
-
-      <form class="checkout-form" id="checkoutForm" style="display:none;">
-        <div class="field-group">
-          <label class="field-label" for="ckNome">Nome completo</label>
-          <input class="field-input" type="text" id="ckNome" placeholder="Seu nome completo" required>
-        </div>
-        <div class="field-group">
-          <label class="field-label" for="ckEmail">E-mail</label>
-          <input class="field-input" type="email" id="ckEmail" placeholder="seu@email.com" required>
-        </div>
-        <div class="field-group">
-          <label class="field-label" for="ckWhatsapp">WhatsApp</label>
-          <input class="field-input" type="text" id="ckWhatsapp" inputmode="numeric" placeholder="(00) 00000-0000" required>
-        </div>
-
-        <div class="cf-turnstile" data-sitekey="0x4AAAAAAD0IzJ9u-tzCLZve" data-callback="onTurnstileCheckout"></div>
-
-        <div class="checkout-error" id="checkoutError"></div>
-
-        <button type="submit" class="btn btn-primary btn-block" id="checkoutSubmit">Gerar PIX →</button>
-      </form>
-
-      <div class="pix-box" id="pixBox" style="display:none;">
-        <div class="pix-qr"><img id="pixQrImg" src="#" alt="QR Code PIX"></div>
-        <div class="pix-copia-label">PIX Copia e Cola</div>
-        <div class="pix-copia-box" id="pixCopiaCola"></div>
-        <button type="button" class="btn btn-outline-strong btn-block" id="pixCopiarBtn">Copiar código</button>
-        <div class="pix-status aguardando" id="pixStatus">⏳ Aguardando pagamento...</div>
-        <button type="button" class="btn btn-outline-strong btn-block" id="pixVerificarBtn" style="margin-top:8px;">Já paguei, verificar agora</button>
-      </div>
-
     </div>
-  </div>
-</main>
+  </main>
 
-<script src="assets/js/checkout7b30.js?v=4"></script>
+  <script src="assets/js/checkout7b30.js?v=4"></script>
 </body>
 
-<!-- Mirrored from https://dezpila.app/checkout.html?plano=mensal by HTTrack Website Copier/3.x [XR&CO], Fri, 11 Dec 2026 14:03:02 GMT -->
 </html>
