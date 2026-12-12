@@ -1091,7 +1091,7 @@ section {
 }
 
 .callout {
-  background: linear-gradient(180deg, rgba(255, 59, 78, 0.12), var(--surface));
+  background: linear-gradient(180deg, rgba(75, 0, 168, 0.12), var(--surface));
   border: 1px solid var(--red-dim);
   border-radius: var(--radius);
   padding: 32px;
