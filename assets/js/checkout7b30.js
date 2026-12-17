@@ -11,11 +11,11 @@ window.addEventListener('pageshow', function (event) {
 document.addEventListener('DOMContentLoaded', function () {
 
   var PLANOS = {
-    mensal: { nome: 'Mensal', telas: '1 tela', preco: '10,00', duracao: '1 mês' },
-    trimestral: { nome: 'Trimestral', telas: '2 telas', preco: '19,90', duracao: '3 meses' },
-    semestral: { nome: 'Semestral', telas: '3 telas', preco: '39,90', duracao: '6 meses' },
-    anual: { nome: 'Anual', telas: '4 telas', preco: '69,90', duracao: '12 meses' },
-    vitalicio: { nome: 'Vitalício', telas: '4 telas', preco: '149,90', duracao: 'pagamento único' },
+    mensal: { nome: 'Mensal', telas: '1 tela', preco: '28,00', duracao: '1 mês' },
+    trimestral: { nome: 'Trimestral', telas: '2 telas', preco: '79,90', duracao: '3 meses' },
+    semestral: { nome: 'Semestral', telas: '3 telas', preco: '157,90', duracao: '6 meses' },
+    anual: { nome: 'Anual', telas: '4 telas', preco: '310,90', duracao: '12 meses' },
+    // vitalicio: { nome: 'Vitalício', telas: '4 telas', preco: '149,90', duracao: 'pagamento único' },
   };
 
   var params = new URLSearchParams(window.location.search);
@@ -29,7 +29,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   if (summaryEl) {
     summaryEl.innerHTML =
-      '<div class="plano-nome">' + p.nome + ' — ' + p.telas + '</div>' +
+      '<div class="plano-nome">' + p.nome + '</div>' +
       '<div class="plano-preco">R$ ' + p.preco + ' <span>/ ' + p.duracao + '</span></div>';
   }
 

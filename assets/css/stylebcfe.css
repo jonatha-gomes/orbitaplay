@@ -1361,7 +1361,8 @@ footer {
   font-family: var(--display);
   font-weight: 700;
   font-size: 1.5rem;
-  color: var(--red);
+  /* color: var(--red); */
+  color: #fff;
   margin-top: 4px;
 }
 .checkout-summary .plano-preco span {
