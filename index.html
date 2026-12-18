@@ -54,7 +54,7 @@
         <a href="suporte.html">Suporte</a>
       </nav>
       <div class="nav-actions">
-        <button class="nav-renew" data-open-renew><span class="icon">↻</span><span>Renovar</span></button>
+        <!-- <button class="nav-renew" data-open-renew><span class="icon">↻</span><span>Renovar</span></button> -->
         <a href="index.html#planos" class="nav-cta">Assinar agora</a>
         <button class="menu-toggle" aria-label="Abrir menu">☰</button>
       </div>
@@ -72,7 +72,7 @@
           suporte de verdade, Smart TV, TV Box, Android TV, Fire Stick, Roku, iPhone e computador.</p>
         <div class="hero-actions">
           <a href="#planos" class="btn btn-primary">Assinar agora →</a>
-          <button type="button" class="btn btn-outline-strong" data-open-access>Já sou assinante</button>
+          <!-- <button type="button" class="btn btn-outline-strong" data-open-access>Já sou assinante</button> -->
         </div>
         <p class="hero-note">+60 mil conteúdos. Todos os dispositivos.</p>
       </div>
@@ -232,7 +232,8 @@
                   </svg></div><span class="plan-feat-text">Entretenimento para todos os momentos</span>
               </div>
             </div>
-            <a href="checkout.html?plano=mensal" class="plan-cta outline">Assinar/Renovar</a>
+            <a href="https://icepagamentos.com/checkout/orbita-play-acesso-mensal"
+              class="plan-cta outline">Assinar/Renovar</a>
           </div>
 
           <div class="plan-card">
@@ -276,7 +277,8 @@
                   </svg></div><span class="plan-feat-text">Economia de 33% em relação ao mensal</span>
               </div>
             </div>
-            <a href="checkout.html?plano=trimestral" class="plan-cta outline">Assinar/Renovar</a>
+            <a href="https://icepagamentos.com/checkout/orbita-play-acesso-trimestral"
+              class="plan-cta outline">Assinar/Renovar</a>
           </div>
 
           <div class="plan-card featured">
@@ -321,7 +323,8 @@
                   </svg></div><span class="plan-feat-text">Melhor custo-benefício para a família</span>
               </div>
             </div>
-            <a href="checkout.html?plano=semestral" class="plan-cta red">Assinar agora →</a>
+            <a href="https://icepagamentos.com/checkout/orbita-play-acesso-semestral" class="plan-cta red">Assinar agora
+              →</a>
           </div>
 
           <div class="plan-card">
@@ -365,7 +368,8 @@
                   </svg></div><span class="plan-feat-text">Equivale a 14 meses pelo preço de 12</span>
               </div>
             </div>
-            <a href="checkout.html?plano=anual" class="plan-cta outline">Assinar/Renovar</a>
+            <a href="https://icepagamentos.com/checkout/orbita-play-acesso-anual"
+              class="plan-cta outline">Assinar/Renovar</a>
           </div>
 
           <!-- <div class="plan-card">
@@ -586,6 +590,31 @@
     </svg>
   </a>
   <script src="assets/js/main8d0c.js?v=26"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+
+      const trackingParams = new URLSearchParams();
+
+      params.forEach((value, key) => {
+        if (key.startsWith('utm_') || key === 'fbclid') {
+          trackingParams.set(key, value);
+        }
+      });
+
+      if (!trackingParams.toString()) return;
+
+      document.querySelectorAll('a.plan-cta').forEach(link => {
+        const checkoutUrl = new URL(link.href);
+
+        trackingParams.forEach((value, key) => {
+          checkoutUrl.searchParams.set(key, value);
+        });
+
+        link.href = checkoutUrl.toString();
+      });
+    });
+  </script>
 </body>
 
 <!-- Mirrored from https://Órbita Play.app/index.html by HTTrack Website Copier/3.x [XR&CO], Fri, 11 Dec 2026 14:02:52 GMT -->
